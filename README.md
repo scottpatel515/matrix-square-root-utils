@@ -51,3 +51,10 @@ the library for you.
 A second edge: the initial scaling by `1 / ||A||_inf` is a heuristic. It widens
 the convergence region but does not guarantee convergence. The `max_iter` and
 `tol` arguments are there so callers can tune or detect failure.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
